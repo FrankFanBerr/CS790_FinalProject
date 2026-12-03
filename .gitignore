@@ -1,0 +1,31 @@
+# Course dataset and anything derived from it must never be pushed
+data/
+*.zip
+*.xlsx
+*.csv
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.dcm
+*.npy
+
+# Model outputs
+runs/
+checkpoints/
+*.pt
+*.pth
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+
+# Review overlays show X-ray patches
+reports/overlays/
+
+# Exceptions: these are ours and safe to share
+!labels/time_log.csv

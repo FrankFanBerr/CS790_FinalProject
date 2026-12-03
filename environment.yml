@@ -1,0 +1,14 @@
+name: cs790
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - opencv
+  - openpyxl
+  - matplotlib
+  - jupyter
+  - pip
+  - pip:
+      - labelme
+      # Install PyTorch separately so it matches your GPU: https://pytorch.org/get-started/locally/
