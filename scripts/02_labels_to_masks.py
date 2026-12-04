@@ -21,6 +21,7 @@ def main():
     for subset in args.subsets:
         todo = len(list((ROI_DIR / subset).glob("*.png")))
         files = sorted((LABEL_DIR / subset).glob("*.json"))
+        written = set()
         for jp in files:
             mask, problems = labelme_to_mask(jp)
             if problems:
@@ -42,8 +43,19 @@ def main():
             op = REPORTS / "overlays" / subset / (jp.stem + ".png")
             op.parent.mkdir(parents=True, exist_ok=True)
             cv2.imwrite(str(op), np.hstack([cv2.cvtColor(img, cv2.COLOR_GRAY2BGR), over]))
+            written.add(jp.stem)
             n_ok += 1
-        print(f"{subset}: {len(files)} of {todo} ROIs labeled")
+        # Masks must mirror the current labels. A mask left over from an earlier version of a
+        # label (for example a model suggestion that was later emptied to exclude the ROI)
+        # would otherwise still be used for training.
+        stale = 0
+        for folder in (MASK_DIR / subset, REPORTS / "overlays" / subset):
+            for old in folder.glob("*.png"):
+                if old.stem not in written:
+                    old.unlink()
+                    stale += folder == MASK_DIR / subset
+        print(f"{subset}: {len(files)} label files for {todo} ROIs, {len(written)} masks"
+              + (f", removed {stale} stale masks" if stale else ""))
     print(f"masks written: {n_ok}, unusable labels: {n_bad}")
 
 
