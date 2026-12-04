@@ -1,0 +1,6 @@
+# ROIs left out because both bones of the joint could not be identified (see LABELING.md rule 6).
+seed/9051960_dip5.png - excluded by annotator, joint not identifiable
+pool/9118523_pip4.png - excluded by annotator, joint not identifiable
+pool/9491446_dip5.png - excluded by annotator, joint not identifiable
+pool/9495960_dip5.png - excluded by annotator, joint not identifiable
+pool/9613993_dip5.png - excluded by annotator, joint not identifiable

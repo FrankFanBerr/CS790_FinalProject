@@ -1,2 +1,5 @@
-date,annotator,subset,method,n_rois,active_minutes,notes
-2026-12-02,example,seed,scratch,10,0,replace this row
+date,annotator,subset,method,n_rois,minutes,notes
+2026-12-02,The Anh Tran,seed,scratch,59,65,"14:47-15:52; from label file save times; includes pauses to ask labeling questions"
+2026-12-02,The Anh Tran,val,scratch,30,36,"20:42-21:18; from label file save times"
+2026-12-03,The Anh Tran,test,scratch,40,35,"18:47-19:21; from label file save times"
+2026-12-02,The Anh Tran,pool,assisted,120,64,"21:46-22:50; from suggestion creation to last saved correction; 120 reviewed: 40 corrected, 76 accepted unchanged, 4 excluded"
