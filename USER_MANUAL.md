@@ -163,6 +163,7 @@ exactly repeatable, and different PyTorch versions give slightly different resul
 | `No module named 'torch'` | Do step 3 of section 3 with the `cs790` environment active. |
 | `No module named 'cv2'` or `matplotlib` | The environment is not active. Run `conda activate cs790`. |
 | The notebook says `CPU (no GPU found ...)` | PyTorch was installed without GPU support, or there is no NVIDIA GPU. The notebook still works. To use the GPU, reinstall PyTorch with the command for your CUDA version. |
+| The kernel dies with `OMP: Error #15` | The first code cell sets `KMP_DUPLICATE_LIB_OK=TRUE` to prevent this. Make sure that cell ran first: use **Restart Kernel and Run All Cells**. |
 | `CUDA out of memory` | Close other programs that use the GPU, or lower `BATCH` to 4. |
 | Jupyter uses the wrong Python | Run `python -m ipykernel install --user --name cs790`, then pick the `cs790` kernel in the Kernel menu. |
 | `jupyter` is not recognized | Run `conda activate cs790`. If it is still missing, run `pip install notebook`. |
