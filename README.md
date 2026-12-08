@@ -12,6 +12,12 @@ model-assisted labeling help:
 | B | Seed set, drawn from scratch | Yes |
 | C | Seed set plus corrected model suggestions (pool) | Yes |
 
+## Notebook and user manual
+
+The whole pipeline, with results and test image figures, is in one notebook:
+`CS790_Group7_FingerJoint_Segmentation.ipynb`. Step-by-step instructions for setting up
+and running it are in `USER_MANUAL.md`.
+
 ## Data
 
 The course dataset is not in this repository and must never be pushed. Put these two
